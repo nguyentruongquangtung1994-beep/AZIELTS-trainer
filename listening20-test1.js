@@ -33,7 +33,7 @@ window.AZ_LISTENING_DATA['cambridge20-test1-listening'] = {
         10
       ],
       "title": "Questions 1-10",
-      "instructions": "Complete the table below.\nWrite ONE WORD ONLY for each answer.",
+      "instructions": "Complete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
       "boxTitle": "Restaurant recommendations",
       "items": [
         {

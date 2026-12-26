@@ -152,6 +152,55 @@
   .notes-title{ font-family:Georgia,serif; font-weight:700; font-size:16px; margin:0 0 10px; text-align:center; }
   .note-item{ margin-bottom:10px; font-size:14.5px; line-height:1.7; }
   .note-item .fillbox input{ width:150px; }
+  /* ---- trình bày như sách (bảng, ghi chú, sơ đồ) — dữ liệu ở trinh-bay.js ---- */
+  .bk{ font-size:14.5px; line-height:1.95; }
+  .bk p{ margin:0 0 8px; }
+  .bk .bk-h{ font-weight:700; margin:16px 0 4px; }
+  .bk > .bk-h:first-child{ margin-top:0; }
+  .bk .bk-c{ text-align:center; font-weight:700; }
+  .bk ul{ margin:0 0 8px; padding-left:22px; list-style:disc; }
+  .bk ul.bk-dash{ list-style:none; padding-left:20px; margin:0; }
+  .bk ul.bk-dash > li{ position:relative; }
+  .bk ul.bk-dash > li::before{ content:"–"; position:absolute; left:-15px; }
+  .bk ul.bk-o{ list-style:circle; padding-left:22px; margin:0; }
+  .bk li{ margin:2px 0; }
+  .bk-gap{ white-space:nowrap; }
+  .bk-gap > b{ margin-right:5px; }
+  .bk .fillbox input[type=text]{ width:124px; padding:4px 8px; }
+  .bk .bank-select{ margin:0; max-width:min(260px, calc(100% - 28px)); }
+  .bk-scroll{ overflow-x:auto; margin:0 0 10px; }
+  .bk table{ border-collapse:collapse; width:100%; font-size:14px; line-height:1.8; }
+  .bk table.bk-wide{ min-width:560px; }
+  .bk th, .bk td{ border:1px solid #9aa3b2; padding:8px 10px; text-align:left; vertical-align:top; }
+  .bk th{ font-weight:700; background:var(--paper-2); }
+  .bk th.bk-span{ text-align:center; }
+  .bk td p:last-child, .bk td ul:last-child{ margin-bottom:0; }
+  .bk td .fillbox input[type=text]{ width:104px; }
+  /* khung câu hỏi Reading hẹp (bài đọc bên cạnh) → bảng thu gọn cho thấy trọn, không phải kéo ngang */
+  @media (min-width:900px){
+    .question-pane .bk table.bk-wide{ min-width:0; font-size:12.5px; line-height:1.6; }
+    .question-pane .bk .bk-wide th, .question-pane .bk .bk-wide td{ padding:6px 7px; }
+    .question-pane .bk .bk-wide ul{ padding-left:14px; }
+    .question-pane .bk .bk-wide .fillbox input[type=text]{ width:68px; padding:3px 5px; }
+  }
+  @media (max-width:640px){
+    .bk-scroll:has(.bk-wide)::before{ content:"↔ Kéo ngang để xem hết bảng"; position:sticky; left:0; display:block; font-size:12.5px; color:var(--ink-soft); margin-bottom:4px; }
+  }
+  .bk table.bk-form td{ border:0; padding:3px 12px 3px 0; }
+  .bk table.bk-form td:first-child{ width:34%; }
+  .bk-flow{ display:flex; flex-direction:column; align-items:center; margin:0 0 10px; }
+  .bk-step{ width:100%; border:1px solid #9aa3b2; border-radius:8px; padding:9px 14px; }
+  .bk-step p:last-child, .bk-step ul:last-child{ margin-bottom:0; }
+  .bk-arrow{ font-size:20px; line-height:1.3; color:var(--ink-soft); }
+  .bk img{ max-width:100%; height:auto; display:block; margin:4px auto 12px; }
+  .opt-box{ border:1px solid #9aa3b2; border-radius:8px; padding:12px 16px; margin:0 0 16px; font-size:14px; line-height:1.6; }
+  .card + .opt-box{ margin-top:14px; }
+  .opt-box .opt-box-title{ font-weight:700; text-align:center; margin:0 0 6px; }
+  .opt-box ul{ list-style:none; margin:0; padding:0; }
+  .opt-box li{ display:flex; gap:10px; padding:2px 0; }
+  .opt-box li > b{ flex:0 0 26px; }
+  .opt-box.short ul{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); column-gap:16px; }
+  .items-title{ font-weight:700; margin:0 0 10px; font-size:14.5px; }
 
   .qgroup-image{ max-width:100%; border:1px solid var(--line); border-radius:12px; margin-bottom:14px; display:block; }
 
@@ -621,7 +670,7 @@ html body a.card > .tn{display:flex;align-items:center}
 
   <main id="app"></main>
 
-  <p class="footer-note">Nội dung trích từ <em>Cambridge IELTS 19</em> (Test 1–4), dùng nội bộ cho mục đích giảng dạy tại AZEnglish.<br/>Tiến độ &amp; kết quả lưu trên trình duyệt này (localStorage), không đồng bộ giữa các thiết bị.</p>
+  <p class="footer-note">Nội dung trích từ <em>Cambridge IELTS 16, 18, 19, 20, 21</em>, Reading Actual Test 5 và Listening Vol 7, dùng nội bộ cho mục đích giảng dạy tại AZEnglish.<br/>Tiến độ &amp; kết quả lưu trên trình duyệt này (localStorage), không đồng bộ giữa các thiết bị.</p>
 </div>
 
 <script src="./cambridge19-test1.js"></script>
@@ -676,6 +725,32 @@ html body a.card > .tn{display:flex;align-items:center}
 <script src="./listening16-test2.js"></script>
 <script src="./listening16-test3.js"></script>
 <script src="./listening16-test4.js"></script>
+<script src="./trinh-bay.js"></script>
+<script>
+/* trộn cách trình bày như sách (trinh-bay.js, sinh bởi src-trinh-bay/build.py) vào dữ liệu đề */
+(function(){
+  var L = window.AZ_TRINH_BAY || {};
+  [window.AZ_READING_DATA, window.AZ_LISTENING_DATA].forEach(function(store){
+    Object.keys(store || {}).forEach(function(id){
+      if(!L[id]) return;
+      // sách in 2 phần (ghi chú rồi bảng) mà dữ liệu gộp 1 nhóm → tách ra ("@ id 1-5 of 1-10" trong src-trinh-bay)
+      store[id].questionGroups = store[id].questionGroups.reduce(function(acc, g){
+        var k = g.range.join("-"), subs = Object.keys(L[id]).filter(function(r){ return L[id][r].of === k; });
+        if(!subs.length) return acc.concat(g);
+        return acc.concat(subs.map(function(r){
+          var ab = r.split("-").map(Number), n = Object.assign({}, g, {range:ab, title:"Questions " + ab.join("–")});
+          n.items = g.items.filter(function(it){ return it.num >= ab[0] && it.num <= ab[1]; });
+          return n;
+        }));
+      }, []);
+      store[id].questionGroups.forEach(function(g){
+        var o = L[id][g.range.join("-")];
+        if(o) Object.keys(o).forEach(function(k){ g[k] = o[k]; });
+      });
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -1519,7 +1594,10 @@ html body a.card > .tn{display:flex;align-items:center}
   function renderGroup(g, d, reviewMode){
     var wrap = el("div", "qgroup");
     wrap.appendChild(el("p","qgroup-title", esc(g.title)));
-    if(g.instructions) wrap.appendChild(el("p","qgroup-instructions", esc(g.instructions)));
+    // lời dẫn trước, rồi tới tiêu đề phụ của nhóm câu ("\n\n<tiêu đề>", in đậm giữa dòng như sách)
+    var insParts = String(g.instructions || "").split("\n\n"), isTitle = function(s){ return !/[.?:]$|^(Choose|Write|Complete|Label|Look)/m.test(s.trim()); };
+    insParts.filter(function(s){ return s && !isTitle(s); }).forEach(function(s){ wrap.appendChild(el("p","qgroup-instructions", boldInstr(s))); });
+    insParts.filter(function(s){ return s && isTitle(s); }).forEach(function(s){ wrap.appendChild(el("p","notes-title", esc(s))); });
 
     if(g.type === "tfng"){
       if(g.labelHint){
@@ -1541,15 +1619,24 @@ html body a.card > .tn{display:flex;align-items:center}
 
     else if(g.type === "match_single"){
       if(g.image){
+        if(g.boxTitle) wrap.appendChild(el("p","notes-title", esc(g.boxTitle)));
         var imgWrap = el("div", "", "");
         imgWrap.innerHTML = '<img class="qgroup-image" src="'+esc(g.image)+'" alt="'+esc(g.title)+'" />';
         wrap.appendChild(imgWrap);
       }
-      if(g.options.some(function(o){ return o.text; })){
-        var msLegend = el("div","bank-list");
-        g.options.forEach(function(o){ msLegend.appendChild(el("span","bank-chip", "<b>"+o.letter+"</b> "+esc(o.text||""))); });
-        wrap.appendChild(msLegend);
+      var hasText = g.options.some(function(o){ return o.text && !/^(Paragraph|Section) [A-Z]$/.test(o.text); }), headings = /list of headings/i.test(g.instructions);
+      var optTitle = g.optionsTitle != null ? g.optionsTitle : (headings ? "List of Headings" : (!g.image && !g.layout && g.boxTitle) || ""), boxAfter = hasText && !d.parts && !headings && !g.layout && g.boxPos !== "before";
+      if(hasText && !boxAfter) wrap.appendChild(optBox(g.options, optTitle));
+      if(g.layout){ // sơ đồ / ghi chú chọn chữ cái: ô chọn nằm ngay trong khung như sách
+        var msCard = el("div","card");
+        if(g.boxTitle) msCard.appendChild(el("p","notes-title", esc(g.boxTitle)));
+        msCard.appendChild(el("div","bk", bookHTML(g.layout, function(n){ return '<span class="bk-gap"><b>'+n+'</b>'+bankSelectHtml(n, g.options, reviewMode).replace(/(<option value="">)\d+/, '$1…').trim()+'</span>'; })));
+        wrap.appendChild(msCard);
+        if(reviewMode) g.items.forEach(function(it){ wrap.appendChild(reviewLine(it.num, d)); });
+        bindBankSelects(wrap, reviewMode);
+        return wrap;
       }
+      if(g.itemsTitle) wrap.appendChild(el("p","items-title", esc(g.itemsTitle)));
       g.items.forEach(function(it){
         var item = el("div","qitem");
         item.appendChild(el("p","qtext","<span class='qnum'>"+it.num+".</span>"+esc(it.text)));
@@ -1559,9 +1646,11 @@ html body a.card > .tn{display:flex;align-items:center}
         if(reviewMode) item.appendChild(reviewLine(it.num, d));
         wrap.appendChild(item);
       });
+      if(boxAfter) wrap.appendChild(optBox(g.options, optTitle));
     }
 
     else if(g.type === "mcq"){
+      if(g.boxTitle) wrap.appendChild(el("p","notes-title", esc(g.boxTitle)));
       g.items.forEach(function(it){
         var item = el("div","qitem");
         item.appendChild(el("p","qtext","<span class='qnum'>"+it.num+".</span>"+esc(it.text)));
@@ -1611,9 +1700,14 @@ html body a.card > .tn{display:flex;align-items:center}
     }
 
     else if(g.type === "fill"){
-      if(g.boxTitle){
+      if(g.layout){
+        var lay = el("div", "card");
+        if(g.boxTitle) lay.appendChild(el("p","notes-title", esc(g.boxTitle)));
+        lay.appendChild(el("div","bk", bookHTML(g.layout, function(n){ return '<span class="bk-gap"><b>'+n+'</b>'+fillInputHtml(n, reviewMode).replace(/ placeholder="\d+"/, ' aria-label="Câu '+n+'"')+'</span>'; })));
+        wrap.appendChild(lay);
+      } else if(g.boxTitle || g.summary){ // bài tóm tắt không có tiêu đề (vd Actual Test 5) vẫn phải vào nhánh này
         var box = el("div","card");
-        box.appendChild(el("p","notes-title", esc(g.boxTitle)));
+        if(g.boxTitle) box.appendChild(el("p","notes-title", esc(g.boxTitle)));
         if(g.summary){
           var block = el("div","summary-block");
           var html = "";
@@ -1652,19 +1746,21 @@ html body a.card > .tn{display:flex;align-items:center}
 
     else if(g.type === "bank_fill"){
       var box2 = el("div","card");
-      box2.appendChild(el("p","notes-title", esc(g.boxTitle)));
-      var block2 = el("div","summary-block");
-      var html2 = "";
-      g.summary.forEach(function(seg){
-        if(seg.blank){ html2 += bankSelectHtml(seg.blank, g.bank, reviewMode); }
-        else { html2 += esc(seg.text) + " "; }
-      });
-      block2.innerHTML = html2;
-      box2.appendChild(block2);
-      var bankList = el("div","bank-list");
-      g.bank.forEach(function(o){ bankList.appendChild(el("span","bank-chip", "<b>"+o.letter+"</b> "+esc(o.text))); });
-      box2.appendChild(bankList);
+      if(g.boxTitle) box2.appendChild(el("p","notes-title", esc(g.boxTitle)));
+      if(g.layout){
+        box2.appendChild(el("div","bk", bookHTML(g.layout, function(n){ return '<span class="bk-gap"><b>'+n+'</b>'+bankSelectHtml(n, g.bank, reviewMode).replace(/(<option value="">)\d+/, '$1…').trim()+'</span>'; })));
+      } else {
+        var block2 = el("div","summary-block");
+        var html2 = "";
+        g.summary.forEach(function(seg){
+          if(seg.blank){ html2 += bankSelectHtml(seg.blank, g.bank, reviewMode); }
+          else { html2 += esc(seg.text) + " "; }
+        });
+        block2.innerHTML = html2;
+        box2.appendChild(block2);
+      }
       wrap.appendChild(box2);
+      wrap.appendChild(optBox(g.bank, g.bankTitle));
       if(reviewMode){
         g.summary.forEach(function(seg){ if(seg.blank) wrap.appendChild(reviewLine(seg.blank, d)); });
       }
@@ -1672,6 +1768,89 @@ html body a.card > .tn{display:flex;align-items:center}
     }
 
     return wrap;
+  }
+
+  /* ---- trình bày như sách ----
+     Cú pháp từng dòng: "# tiêu đề" · "^ dòng giữa đậm" · "* gạch đầu dòng" · "- ý con" · "+ ý con cấp 3" · "|# a | b" hàng tiêu đề bảng ·
+     "|= tên" ô gộp cả hàng · "| a | b" hàng bảng (ô "^^" = gộp với ô trên, "_" = ô trống) · "|~ nhãn | nội dung" biểu mẫu 2 cột không kẻ khung · "=> bước" ô sơ đồ nối mũi tên · "!img tên-file" · còn lại = đoạn văn.
+     Trong ô bảng / ô sơ đồ, " // " là xuống dòng. {n} = ô trả lời câu n, **đậm**, __nghiêng__. */
+  function bookInline(s, gap){
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<i>$1</i>")
+      .replace(/\{(\d+)\}/g, function(_, n){ return gap(Number(n)); });
+  }
+  function bookHTML(layout, gap){
+    var lines = Array.isArray(layout) ? layout : String(layout).split("\n");
+    var html = "", i = 0;
+    function cell(s){ return bookHTML(s.trim().split(/\s*\/\/\s*/), gap); }
+    while(i < lines.length){
+      var l = lines[i];
+      if(!l.trim()){ i++; continue; }
+      if(l.charAt(0) === "|"){
+        var rows = [];
+        while(i < lines.length && lines[i].charAt(0) === "|"){ rows.push(lines[i]); i++; }
+        html += bookTable(rows, cell);
+      } else if(l.slice(0,3) === "=> "){
+        var steps = [];
+        while(i < lines.length && lines[i].slice(0,3) === "=> "){ steps.push('<div class="bk-step">' + cell(lines[i].slice(3)) + '</div>'); i++; }
+        html += '<div class="bk-flow">' + steps.join('<div class="bk-arrow" aria-hidden="true">↓</div>') + '</div>';
+      } else if(/^[*-] /.test(l)){
+        var out = "", open = false, dashTop = l.charAt(0) === "-";
+        while(i < lines.length && /^[*-] /.test(lines[i])){
+          var m = lines[i], txt = bookInline(m.slice(2), gap);
+          if(m.charAt(0) === "*" && dashTop) break;
+          if(m.charAt(0) === "*"){ out += (open ? "</li>" : "") + "<li>" + txt; open = true; i++; }
+          else {
+            var sub = "";
+            while(i < lines.length && lines[i].slice(0,2) === "- "){ 
+              var li = bookInline(lines[i].slice(2), gap), deep = ""; i++;
+              while(i < lines.length && lines[i].slice(0,2) === "+ "){ deep += "<li>" + bookInline(lines[i].slice(2), gap) + "</li>"; i++; }
+              sub += "<li>" + li + (deep ? '<ul class="bk-o">' + deep + "</ul>" : "") + "</li>";
+            }
+            out += dashTop ? sub : '<ul class="bk-dash">' + sub + "</ul>";
+          }
+        }
+        html += (dashTop ? '<ul class="bk-dash">' : "<ul>") + out + (open ? "</li>" : "") + "</ul>";
+      } else {
+        if(l.slice(0,2) === "# ") html += '<p class="bk-h">' + bookInline(l.slice(2), gap) + "</p>";
+        else if(l.slice(0,2) === "^ ") html += '<p class="bk-c">' + bookInline(l.slice(2), gap) + "</p>";
+        else if(l.slice(0,5) === "!img ") html += '<img src="' + esc(l.slice(5).trim()) + '" alt="" />';
+        else html += "<p>" + bookInline(l, gap) + "</p>";
+        i++;
+      }
+    }
+    return html;
+  }
+  function bookTable(rows, cell){
+    var n = 0, body = [], up = [], form = false;
+    var parsed = rows.map(function(r){
+      var kind = r.charAt(1) === "#" ? "h" : r.charAt(1) === "=" ? "s" : r.charAt(1) === "~" ? "f" : "d";
+      var cells = r.slice(kind === "d" ? 1 : 2).replace(/\s*\|\s*$/, "").split(/\s*\|\s*/).map(function(c){ c = c.trim(); return c === "_" ? "" : c; });
+      if(kind === "f") form = true;
+      if(kind !== "s") n = Math.max(n, cells.length);
+      return {kind:kind, cells:cells};
+    });
+    parsed.forEach(function(r){
+      if(r.kind === "s"){ body.push([{tag:"th", cls:"bk-span", html:cell(r.cells.join(" | ")), col:n}]); up = []; return; }
+      var row = [];
+      r.cells.forEach(function(c, k){
+        if(c === "^^" && up[k]){ up[k].row++; return; }
+        var o = {tag:r.kind === "h" ? "th" : "td", html:cell(c), row:1}; up[k] = o; row.push(o);
+      });
+      body.push(row);
+    });
+    return '<div class="bk-scroll"><table' + (form ? ' class="bk-form"' : n >= 3 ? ' class="bk-wide"' : "") + ">" + body.map(function(row){
+      return "<tr>" + row.map(function(o){
+        return "<" + o.tag + (o.cls ? ' class="' + o.cls + '"' : "") + (o.col ? ' colspan="' + o.col + '"' : "") + (o.row > 1 ? ' rowspan="' + o.row + '"' : "") + ">" + o.html + "</" + o.tag + ">";
+      }).join("") + "</tr>";
+    }).join("") + "</table></div>";
+  }
+  function optBox(options, title){
+    var long = options.some(function(o){ return String(o.text || "").length > 26; });
+    return el("div", "opt-box" + (long ? "" : " short"), (title ? '<p class="opt-box-title">' + esc(title) + "</p>" : "") +
+      "<ul>" + options.map(function(o){ return "<li><b>" + o.letter + "</b><span>" + esc(o.text || "") + "</span></li>"; }).join("") + "</ul>");
+  }
+  function boldInstr(s){
+    return esc(s).replace(/ONE WORD AND\/OR A NUMBER|ONE WORD ONLY|NO MORE THAN (?:ONE|TWO|THREE) WORDS?(?: AND\/OR A NUMBER)?|\b(?:TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NB)\b|\b[A-K][-–][A-K]\b|\bi[-–][ivx]+\b|\bA, B(?:, C)*,? or [B-D]\b/g, "<b>$&</b>");
   }
 
   function fillInputHtml(num, reviewMode){
@@ -1713,9 +1892,26 @@ html body a.card > .tn{display:flex;align-items:center}
   }
 
   function normAns(s){ return String(s||"").trim().toLowerCase(); }
+  // so đáp án điền từ: bỏ qua khác biệt gõ phím (khoảng trắng thừa, dấu nháy cong, dấu chấm cuối, 1,000 = 1000, £/$ đầu số)
+  function normFill(s){
+    return normAns(s).replace(/[‘’`´]/g, "'").replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/^[£$€]\s*(?=\d)/, "").replace(/\s*-\s*/g, "-").replace(/\s+/g, " ").replace(/[.,;]+$/, "").trim();
+  }
+  // "(deer) antlers" → antlers | deer antlers; "string(s)" → string | strings
+  function fillAlts(correctVal){
+    var out = [];
+    String(correctVal).split("/").forEach(function(a){
+      var list = [a];
+      while(/\([^()]*\)/.test(list[0])){
+        list = list.reduce(function(r, x){ return r.concat([x.replace(/\(([^()]*)\)/, ""), x.replace(/\(([^()]*)\)/, "$1")]); }, []);
+      }
+      out = out.concat(list.map(normFill));
+    });
+    return out;
+  }
   function fillCorrect(userVal, correctVal){
-    var alts = String(correctVal).split("/").map(normAns);
-    return alts.indexOf(normAns(userVal)) !== -1;
+    var u = normFill(userVal), nosp = function(s){ return /\d/.test(s) ? s.replace(/ /g, "") : s; };
+    // có số thì khoảng trắng không tính: "1,000kg" = "1,000 kg", "0412665903" = "0412 665 903"
+    return !!u && fillAlts(correctVal).some(function(a){ return a === u || nosp(a) === nosp(u); });
   }
 
   function evidenceHTML(d, key){

@@ -525,7 +525,7 @@ window.AZ_LISTENING_DATA['cambridge20-test3-listening'] = {
     "29": "B",
     "30": "D",
     "31": "adaptation",
-    "32": "cognitive difficulties",
+    "32": "cognitive",
     "33": "desks",
     "34": "taps",
     "35": "blue",

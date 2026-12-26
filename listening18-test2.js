@@ -30,7 +30,7 @@ window.AZ_LISTENING_DATA['cambridge18-test2-listening'] = {
       "type": "fill",
       "range": [1, 10],
       "title": "Questions 1-10",
-      "instructions": "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+      "instructions": "Complete the notes and table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
       "boxTitle": "Working at Milo's Restaurants",
       "items": [
         {"num":1,"before":"Benefits –","after":"provided for all staff"},
